@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="zh-CN" data-astro-cid-ibpinaeu><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#050d19"><script>
+  (() => {
+    const os = matchMedia('(prefers-color-scheme: dark)');
+    let choice = 'system';
+    try {
+      choice = localStorage.getItem('sb:theme') || 'system';
+    } catch {}
+    if (!['system', 'dark', 'light'].includes(choice)) choice = 'system';
+    function paint() {
+      const dark = choice === 'system' ? os.matches : choice === 'dark';
+      document.documentElement.dataset.mode = choice;
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      document
+        .querySelector('meta[name=theme-color]')
+        ?.setAttribute('content', dark ? '#050d19' : '#f6fafc');
+    }
+    paint();
+    os.addEventListener('change', paint);
+    document.addEventListener('DOMContentLoaded', () => {
+      const picker = document.querySelector('#theme');
+      if (!picker) return;
+      picker.value = choice;
+      picker.addEventListener('change', () => {
+        choice = picker.value;
+        paint();
+        try {
+          localStorage.setItem('sb:theme', choice);
+        } catch {}
+      });
+    });
+  })();
+</script><meta name="robots" content="noindex"><link rel="icon" href="/specbuddy-studio/mark.svg"><title>404 · 页面未找到 · Page not found · SpecBuddy Studio</title><link rel="stylesheet" href="/specbuddy-studio/_astro/theme.oWU-rGdp.css"><style>main[data-astro-cid-ibpinaeu]{text-align:center;align-content:center;justify-items:center;min-height:95dvh;display:grid}small[data-astro-cid-ibpinaeu]{margin-top:45px;font-family:monospace;font-size:clamp(64px,12vw,140px);line-height:1}h1[data-astro-cid-ibpinaeu]{margin-bottom:0;font-size:clamp(28px,5vw,48px)}p[data-astro-cid-ibpinaeu]{color:var(--muted)}.actions[data-astro-cid-ibpinaeu][lang]{color:var(--mint);gap:26px}
+</style></head><body data-astro-cid-ibpinaeu><main class="wrap" data-astro-cid-ibpinaeu><a class="brand" href="/specbuddy-studio/" data-astro-cid-ibpinaeu><img src="/specbuddy-studio/mark.svg" alt="" width="32" height="32" data-astro-cid-ibpinaeu>SpecBuddy <span data-astro-cid-ibpinaeu>Studio</span></a><small data-astro-cid-ibpinaeu>404</small><h1 data-astro-cid-ibpinaeu>页面未找到</h1><p lang="en" data-astro-cid-ibpinaeu>Page not found</p><div class="actions" data-astro-cid-ibpinaeu><a class="btn primary" href="/specbuddy-studio/" data-astro-cid-ibpinaeu>返回首页</a><a class="btn" href="/specbuddy-studio/search/" data-astro-cid-ibpinaeu>站内搜索</a></div><div class="actions" lang="en" data-astro-cid-ibpinaeu><a href="/specbuddy-studio/en/" data-astro-cid-ibpinaeu>English home →</a><a href="/specbuddy-studio/en/search/" data-astro-cid-ibpinaeu>Search →</a></div></main></body></html>
